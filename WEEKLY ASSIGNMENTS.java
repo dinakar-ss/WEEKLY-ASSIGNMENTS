@@ -1,261 +1,238 @@
-LEVEL - 01:
+LEVEL-01:
 
-
-1. Check if a number is divisible by 5
-
-
+1.
 import java.util.Scanner;
 
-public class DivisibleBy5 {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+public class Main {
 
-        int number;
-        System.out.print("Enter a number: ");
-        number = sc.nextInt();
+    static Scanner sc = new Scanner(System.in);
+    static void ageCheck() {
+        int age[] = new int[10];
 
-        if (number % 5 == 0) {
-            System.out.println("Is the number " + number + " divisible by 5? Yes");
-        } else {
-            System.out.println("Is the number " + number + " divisible by 5? No");
+        System.out.println("Enter ages of 10 students:");
+        for (int i = 0; i < 10; i++) {
+            age[i] = sc.nextInt();
         }
 
-        sc.close();
+        for (int i = 0; i < 10; i++) {
+            if (age[i] < 0)
+                System.out.println("Invalid age");
+            else if (age[i] >= 18)
+                System.out.println("Eligible to vote");
+            else
+                System.out.println("Cannot vote");
+        }
     }
-}
 
+    2. 
+     static void numberCheck() {
+        int arr[] = new int[5];
 
-2. Check if the first number is the smallest of three numbers
-
-
-import java.util.Scanner;
-
-public class FirstSmallest {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        int num1, num2, num3;
-
-        System.out.print("Enter number1: ");
-        num1 = sc.nextInt();
-
-        System.out.print("Enter number2: ");
-        num2 = sc.nextInt();
-
-        System.out.print("Enter number3: ");
-        num3 = sc.nextInt();
-
-        if (num1 < num2 && num1 < num3) {
-            System.out.println("Is the first number the smallest? Yes");
-        } else {
-            System.out.println("Is the first number the smallest? No");
+        System.out.println("Enter 5 numbers:");
+        for (int i = 0; i < 5; i++) {
+            arr[i] = sc.nextInt();
         }
 
-        sc.close();
-    }
-}
-
-
-
-3. Check which number is the largest among three numbers
-
-
-
-import java.util.Scanner;
-
-public class LargestOfThree {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        int num1, num2, num3;
-
-        System.out.print("Enter number1: ");
-        num1 = sc.nextInt();
-
-        System.out.print("Enter number2: ");
-        num2 = sc.nextInt();
-
-        System.out.print("Enter number3: ");
-        num3 = sc.nextInt();
-
-        System.out.println("Is the first number the largest? " + (num1 > num2 && num1 > num3));
-        System.out.println("Is the second number the largest? " + (num2 > num1 && num2 > num3));
-        System.out.println("Is the third number the largest? " + (num3 > num1 && num3 > num2));
-
-        sc.close();
-    }
-}
-
-
-
-4. Sum of n natural numbers
-
-import java.util.Scanner;
-
-public class SumNaturalNumbers {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        int n;
-
-        System.out.print("Enter a number: ");
-        n = sc.nextInt();
-
-        if (n > 0) {
-            int sum = n * (n + 1) / 2;
-            System.out.println("The sum of " + n + " natural numbers is = " + sum);
-        } else {
-            System.out.println("The number " + n + " is not a natural number");
+        for (int i = 0; i < 5; i++) {
+            if (arr[i] > 0)
+                System.out.println(arr[i] + " Positive");
+            else if (arr[i] < 0)
+                System.out.println(arr[i] + " Negative");
+            else
+                System.out.println(arr[i] + " Zero");
         }
 
-        sc.close();
+        if (arr[0] > arr[4])
+            System.out.println("First is greater");
+        else if (arr[0] < arr[4])
+            System.out.println("Last is greater");
+        else
+            System.out.println("Equal");
     }
-}
 
+    3.
+     static void multiplicationTable() {
+        int num;
+        int table[] = new int[10];
 
-LEVEL : 02
+        System.out.print("Enter number: ");
+        num = sc.nextInt();
 
-1. Print odd and even numbers from 1 to n
+        for (int i = 0; i < 10; i++) {
+            table[i] = num * (i + 1);
+        }
 
+        for (int i = 0; i < 10; i++) {
+            System.out.println(num + " x " + (i + 1) + " = " + table[i]);
+        }
+    }
 
-import java.util.Scanner;
+    4. 
 
-public class OddEvenNumbers {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    static void sumValues() {
+        double arr[] = new double[10];
+        double sum = 0, val;
+        int i = 0;
 
-        int number;
-        System.out.print("Enter a number: ");
-        number = sc.nextInt();
+        while (true) {
+            System.out.print("Enter value: ");
+            val = sc.nextDouble();
 
-        if(number > 0) {
-            for(int i = 1; i <= number; i++) {
-                if(i % 2 == 0)
-                    System.out.println(i + " is Even");
-                else
-                    System.out.println(i + " is Odd");
+            if (val <= 0)
+                break;
+
+            if (i < 10) {
+                arr[i++] = val;
+                sum += val;
             }
-        } else {
-            System.out.println("Not a natural number");
         }
 
-        sc.close();
+        System.out.println("Total sum = " + sum);
     }
-}
 
+    LEVEL-02:
+    1.
+    static void employeeBonus() {
+        double salary[] = new double[10];
+        double years[] = new double[10];
+        double bonus, totalBonus = 0, totalOld = 0, totalNew = 0;
 
-2. Employee bonus based on years of service
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Enter salary and years: ");
+            salary[i] = sc.nextDouble();
+            years[i] = sc.nextDouble();
 
-
-import java.util.Scanner;
-
-public class EmployeeBonus {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        double salary;
-        int years;
-
-        System.out.print("Enter salary: ");
-        salary = sc.nextDouble();
-
-        System.out.print("Enter years of service: ");
-        years = sc.nextInt();
-
-        if(years > 5) {
-            double bonus = salary * 0.05;
-     OUTPUT : 
-
-       System.out.println("Bonus amount = " + bonus);
-        } else {
-            System.out.println("No bonus given");
-        }
-
-        sc.close();
-    }
-}
-
-
-
-3. Multiplication table from 6 to 9
-
-import java.util.Scanner;
-
-public class MultiplicationTable {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        int number;
-        System.out.print("Enter a number: ");
-        number = sc.nextInt();
-
-        for(int i = 6; i <= 9; i++) {
-            System.out.println(number + " * " + i + " = " + (number * i));
-        }
-
-        sc.close();
-    }
-}
-
-
-LEVEL - 03 : 
-
-1. Leap Year Program (using multiple if-else)
-
-import java.util.Scanner;
-
-public class LeapYearIfElse {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        int year;
-        System.out.print("Enter a year: ");
-        year = sc.nextInt();
-
-        if (year >= 1582) {
-            if (year % 400 == 0) {
-                System.out.println(year + " is a Leap Year");
-            } 
-            else if (year % 4 == 0 && year % 100 != 0) {
-                System.out.println(year + " is a Leap Year");
-            } 
-            else {
-                System.out.println(year + " is not a Leap Year");
+            if (salary[i] < 0 || years[i] < 0) {
+                System.out.println("Invalid! Re-enter");
+                i--;
             }
-        } 
-        else {
-            System.out.println("Leap year calculation works only for year >= 1582");
         }
 
-        sc.close();
+        for (int i = 0; i < 10; i++) {
+            if (years[i] > 5)
+                bonus = salary[i] * 0.05;
+            else
+                bonus = salary[i] * 0.02;
+
+            totalBonus += bonus;
+            totalOld += salary[i];
+            totalNew += salary[i] + bonus;
+        }
+
+        System.out.println("Total Bonus = " + totalBonus);
+        System.out.println("Total Old Salary = " + totalOld);
+        System.out.println("Total New Salary = " + totalNew);
     }
-}
 
+    2.
 
+    static void youngestTallest() {
+        int age[] = new int[3];
+        int height[] = new int[3];
 
-2. Leap Year Program (single condition using logical operators)
+        System.out.println("Enter ages:");
+        for (int i = 0; i < 3; i++)
+            age[i] = sc.nextInt();
 
+        System.out.println("Enter heights:");
+        for (int i = 0; i < 3; i++)
+            height[i] = sc.nextInt();
 
-import java.util.Scanner;
+        int youngest = age[0];
+        int tallest = height[0];
 
-public class LeapYearSingleCondition {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        for (int i = 1; i < 3; i++) {
+            if (age[i] < youngest)
+                youngest = age[i];
 
-        int year;
-        System.out.print("Enter a year: ");
-        year = sc.nextInt();
-
-        if (year >= 1582 && (year % 400 == 0 || (year % 4 == 0 && year % 100 != 0))) {
-            System.out.println(year + " is a Leap Year");
-        } 
-        else if (year >= 1582) {
-            System.out.println(year + " is not a Leap Year");
-        } 
-        else {
-            System.out.println("Leap year calculation works only for year >= 1582");
+            if (height[i] > tallest)
+                tallest = height[i];
         }
 
-        sc.close();
+        System.out.println("Youngest = " + youngest);
+        System.out.println("Tallest = " + tallest);
+    }
+
+     3.
+
+    static void largestDigits() {
+        int num, digit;
+        int largest = -1, second = -1;
+
+        System.out.print("Enter number: ");
+        num = sc.nextInt();
+
+        while (num != 0) {
+            digit = num % 10;
+
+            if (digit > largest) {
+                second = largest;
+                largest = digit;
+            } else if (digit > second && digit != largest) {
+                second = digit;
+            }
+
+            num /= 10;
+        }
+
+        System.out.println("Largest = " + largest);
+        System.out.println("Second Largest = " + second);
+    }
+
+     LEVEL :03 
+
+    1. 
+
+    static void digitFrequency() {
+        int num, digit;
+        int freq[] = new int[10];
+
+        System.out.print("Enter number: ");
+        num = sc.nextInt();
+
+        while (num != 0) {
+            digit = num % 10;
+            freq[digit]++;
+            num /= 10;
+        }
+
+        for (int i = 0; i < 10; i++) {
+            if (freq[i] > 0)
+                System.out.println(i + " occurs " + freq[i] + " times");
+        }
+    }
+
+    public static void main(String[] args) {
+        int choice;
+
+        do {
+            System.out.println("\n===== MENU =====");
+            System.out.println("1. Age Eligibility");
+            System.out.println("2. Number Check");
+            System.out.println("3. Multiplication Table");
+            System.out.println("4. Sum Values");
+            System.out.println("5. Employee Bonus");
+            System.out.println("6. Youngest & Tallest");
+            System.out.println("7. Largest & Second Largest Digit");
+            System.out.println("8. Digit Frequency");
+            System.out.println("0. Exit");
+            System.out.print("Enter choice: ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1: ageCheck(); break;
+                case 2: numberCheck(); break;
+                case 3: multiplicationTable(); break;
+                case 4: sumValues(); break;
+                case 5: employeeBonus(); break;
+                case 6: youngestTallest(); break;
+                case 7: largestDigits(); break;
+                case 8: digitFrequency(); break;
+                case 0: System.out.println("Exiting..."); break;
+                default: System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 0);
     }
 }
