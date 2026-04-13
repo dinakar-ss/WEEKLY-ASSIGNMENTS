@@ -1,238 +1,386 @@
-LEVEL-01:
+LEVEL-01 :
 
-1.
-import java.util.Scanner;
+1.  import java.util.Scanner;
 
-public class Main {
-
-    static Scanner sc = new Scanner(System.in);
-    static void ageCheck() {
-        int age[] = new int[10];
-
-        System.out.println("Enter ages of 10 students:");
-        for (int i = 0; i < 10; i++) {
-            age[i] = sc.nextInt();
-        }
-
-        for (int i = 0; i < 10; i++) {
-            if (age[i] < 0)
-                System.out.println("Invalid age");
-            else if (age[i] >= 18)
-                System.out.println("Eligible to vote");
-            else
-                System.out.println("Cannot vote");
-        }
-    }
-
-    2. 
-     static void numberCheck() {
-        int arr[] = new int[5];
-
-        System.out.println("Enter 5 numbers:");
-        for (int i = 0; i < 5; i++) {
-            arr[i] = sc.nextInt();
-        }
-
-        for (int i = 0; i < 5; i++) {
-            if (arr[i] > 0)
-                System.out.println(arr[i] + " Positive");
-            else if (arr[i] < 0)
-                System.out.println(arr[i] + " Negative");
-            else
-                System.out.println(arr[i] + " Zero");
-        }
-
-        if (arr[0] > arr[4])
-            System.out.println("First is greater");
-        else if (arr[0] < arr[4])
-            System.out.println("Last is greater");
-        else
-            System.out.println("Equal");
-    }
-
-    3.
-     static void multiplicationTable() {
-        int num;
-        int table[] = new int[10];
-
-        System.out.print("Enter number: ");
-        num = sc.nextInt();
-
-        for (int i = 0; i < 10; i++) {
-            table[i] = num * (i + 1);
-        }
-
-        for (int i = 0; i < 10; i++) {
-            System.out.println(num + " x " + (i + 1) + " = " + table[i]);
-        }
-    }
-
-    4. 
-
-    static void sumValues() {
-        double arr[] = new double[10];
-        double sum = 0, val;
-        int i = 0;
-
-        while (true) {
-            System.out.print("Enter value: ");
-            val = sc.nextDouble();
-
-            if (val <= 0)
-                break;
-
-            if (i < 10) {
-                arr[i++] = val;
-                sum += val;
-            }
-        }
-
-        System.out.println("Total sum = " + sum);
-    }
-
-    LEVEL-02:
-    1.
-    static void employeeBonus() {
-        double salary[] = new double[10];
-        double years[] = new double[10];
-        double bonus, totalBonus = 0, totalOld = 0, totalNew = 0;
-
-        for (int i = 0; i < 10; i++) {
-            System.out.print("Enter salary and years: ");
-            salary[i] = sc.nextDouble();
-            years[i] = sc.nextDouble();
-
-            if (salary[i] < 0 || years[i] < 0) {
-                System.out.println("Invalid! Re-enter");
-                i--;
-            }
-        }
-
-        for (int i = 0; i < 10; i++) {
-            if (years[i] > 5)
-                bonus = salary[i] * 0.05;
-            else
-                bonus = salary[i] * 0.02;
-
-            totalBonus += bonus;
-            totalOld += salary[i];
-            totalNew += salary[i] + bonus;
-        }
-
-        System.out.println("Total Bonus = " + totalBonus);
-        System.out.println("Total Old Salary = " + totalOld);
-        System.out.println("Total New Salary = " + totalNew);
-    }
-
-    2.
-
-    static void youngestTallest() {
-        int age[] = new int[3];
-        int height[] = new int[3];
-
-        System.out.println("Enter ages:");
-        for (int i = 0; i < 3; i++)
-            age[i] = sc.nextInt();
-
-        System.out.println("Enter heights:");
-        for (int i = 0; i < 3; i++)
-            height[i] = sc.nextInt();
-
-        int youngest = age[0];
-        int tallest = height[0];
-
-        for (int i = 1; i < 3; i++) {
-            if (age[i] < youngest)
-                youngest = age[i];
-
-            if (height[i] > tallest)
-                tallest = height[i];
-        }
-
-        System.out.println("Youngest = " + youngest);
-        System.out.println("Tallest = " + tallest);
-    }
-
-     3.
-
-    static void largestDigits() {
-        int num, digit;
-        int largest = -1, second = -1;
-
-        System.out.print("Enter number: ");
-        num = sc.nextInt();
-
-        while (num != 0) {
-            digit = num % 10;
-
-            if (digit > largest) {
-                second = largest;
-                largest = digit;
-            } else if (digit > second && digit != largest) {
-                second = digit;
-            }
-
-            num /= 10;
-        }
-
-        System.out.println("Largest = " + largest);
-        System.out.println("Second Largest = " + second);
-    }
-
-     LEVEL :03 
-
-    1. 
-
-    static void digitFrequency() {
-        int num, digit;
-        int freq[] = new int[10];
-
-        System.out.print("Enter number: ");
-        num = sc.nextInt();
-
-        while (num != 0) {
-            digit = num % 10;
-            freq[digit]++;
-            num /= 10;
-        }
-
-        for (int i = 0; i < 10; i++) {
-            if (freq[i] > 0)
-                System.out.println(i + " occurs " + freq[i] + " times");
-        }
+class SimpleInterest {
+    public static double calculateSI(double p, double r, double t) {
+        return (p * r * t) / 100;
     }
 
     public static void main(String[] args) {
-        int choice;
+        Scanner sc = new Scanner(System.in);
 
-        do {
-            System.out.println("\n===== MENU =====");
-            System.out.println("1. Age Eligibility");
-            System.out.println("2. Number Check");
-            System.out.println("3. Multiplication Table");
-            System.out.println("4. Sum Values");
-            System.out.println("5. Employee Bonus");
-            System.out.println("6. Youngest & Tallest");
-            System.out.println("7. Largest & Second Largest Digit");
-            System.out.println("8. Digit Frequency");
-            System.out.println("0. Exit");
-            System.out.print("Enter choice: ");
+        System.out.print("Enter Principal: ");
+        double p = sc.nextDouble();
 
-            choice = sc.nextInt();
+        System.out.print("Enter Rate: ");
+        double r = sc.nextDouble();
 
-            switch (choice) {
-                case 1: ageCheck(); break;
-                case 2: numberCheck(); break;
-                case 3: multiplicationTable(); break;
-                case 4: sumValues(); break;
-                case 5: employeeBonus(); break;
-                case 6: youngestTallest(); break;
-                case 7: largestDigits(); break;
-                case 8: digitFrequency(); break;
-                case 0: System.out.println("Exiting..."); break;
-                default: System.out.println("Invalid choice!");
-            }
+        System.out.print("Enter Time: ");
+        double t = sc.nextDouble();
 
-        } while (choice != 0);
+        double si = calculateSI(p, r, t);
+
+        System.out.println("The Simple Interest is " + si +
+                " for Principal " + p + ", Rate " + r + " and Time " + t);
     }
 }
+
+
+2.  import java.util.Scanner;
+
+class Handshakes {
+    public static int calculateHandshakes(int n) {
+        return (n * (n - 1)) / 2;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int n = sc.nextInt();
+
+        int result = calculateHandshakes(n);
+
+        System.out.println("Maximum number of handshakes: " + result);
+    }
+}
+
+3.  import java.util.Scanner;
+
+class TriangleRun {
+    public static double calculateRounds(double a, double b, double c) {
+        double perimeter = a + b + c;
+        return 5000 / perimeter; // 5 km = 5000 meters
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter side 1: ");
+        double a = sc.nextDouble();
+
+        System.out.print("Enter side 2: ");
+        double b = sc.nextDouble();
+
+        System.out.print("Enter side 3: ");
+        double c = sc.nextDouble();
+
+        double rounds = calculateRounds(a, b, c);
+
+        System.out.println("Number of rounds to complete 5km: " + rounds);
+    }
+}
+
+4.  import java.util.Scanner;
+
+class NumberCheck {
+    public static int checkNumber(int n) {
+        if (n > 0) return 1;
+        else if (n < 0) return -1;
+        else return 0;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int result = checkNumber(n);
+
+        if (result == 1)
+            System.out.println("Positive Number");
+        else if (result == -1)
+            System.out.println("Negative Number");
+        else
+            System.out.println("Zero");
+    }
+}
+
+
+LEVEL - 02:
+
+1.  import java.util.Scanner;
+
+public class FactorsProgram {
+
+    // Method to get factors
+    public static int[] getFactors(int n) {
+        int count = 0;
+
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) count++;
+        }
+
+        int[] factors = new int[count];
+        int index = 0;
+
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                factors[index++] = i;
+            }
+        }
+
+        return factors;
+    }
+
+    public static int sum(int[] arr) {
+        int s = 0;
+        for (int x : arr) s += x;
+        return s;
+    }
+
+    public static int product(int[] arr) {
+        int p = 1;
+        for (int x : arr) p *= x;
+        return p;
+    }
+
+    public static int sumOfSquares(int[] arr) {
+        int s = 0;
+        for (int x : arr) s += x * x;
+        return s;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int[] factors = getFactors(n);
+
+        System.out.print("Factors: ");
+        for (int x : factors) System.out.print(x + " ");
+
+        System.out.println("\nSum = " + sum(factors));
+        System.out.println("Product = " + product(factors));
+        System.out.println("Sum of Squares = " + sumOfSquares(factors));
+
+        sc.close();
+    }
+}
+
+
+2.  import java.util.Scanner;
+
+public class NaturalSumProgram {
+
+    public static int recursiveSum(int n) {
+        if (n == 1) return 1;
+        return n + recursiveSum(n - 1);
+    }
+
+    public static int formulaSum(int n) {
+        return n * (n + 1) / 2;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a natural number: ");
+        int n = sc.nextInt();
+
+        if (n <= 0) {
+            System.out.println("Not a natural number");
+        } else {
+            int rec = recursiveSum(n);
+            int form = formulaSum(n);
+
+            System.out.println("Recursive Sum = " + rec);
+            System.out.println("Formula Sum = " + form);
+
+            if (rec == form)
+                System.out.println("Both results are equal");
+            else
+                System.out.println("Results are not equal");
+        }
+
+        sc.close();
+    }
+}
+
+
+3.  import java.util.Scanner;
+
+public class LeapYearProgram {
+
+    public static boolean isLeapYear(int year) {
+        if (year < 1582) return false;
+
+        return (year % 4 == 0 && year % 100 != 0)
+                || (year % 400 == 0);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a year: ");
+        int year = sc.nextInt();
+
+        if (isLeapYear(year))
+            System.out.println("Leap Year");
+        else
+            System.out.println("Not a Leap Year");
+
+        sc.close();
+    }
+}
+
+
+LEVEL -03:
+
+1. import java.util.Random;
+
+public class FootballTeam {
+
+    // Method to calculate mean
+    public static double findMean(int[] arr) {
+        int sum = 0;
+        for (int num : arr) {
+            sum += num;
+        }
+        return (double) sum / arr.length;
+    }
+
+    // Method to find shortest
+    public static int findShortest(int[] arr) {
+        int min = arr[0];
+        for (int num : arr) {
+            if (num < min) {
+                min = num;
+            }
+        }
+        return min;
+    }
+
+    // Method to find tallest
+    public static int findTallest(int[] arr) {
+        int max = arr[0];
+        for (int num : arr) {
+            if (num > max) {
+                max = num;
+            }
+        }
+        return max;
+    }
+
+    public static void main(String[] args) {
+        int[] heights = new int[11];
+        Random rand = new Random();
+
+        // Generate random heights (150–250 cm)
+        for (int i = 0; i < heights.length; i++) {
+            heights[i] = rand.nextInt(101) + 150;
+        }
+
+        // Display heights
+        System.out.println("Player Heights:");
+        for (int h : heights) {
+            System.out.print(h + " ");
+        }
+
+        System.out.println("\n\nMean Height: " + findMean(heights));
+        System.out.println("Shortest Height: " + findShortest(heights));
+        System.out.println("Tallest Height: " + findTallest(heights));
+    }
+}
+
+
+2. public class NumberChecker {
+
+    // Count digits
+    public static int countDigits(int num) {
+        return String.valueOf(num).length();
+    }
+
+    // Store digits in array
+    public static int[] getDigits(int num) {
+        String str = String.valueOf(num);
+        int[] digits = new int[str.length()];
+
+        for (int i = 0; i < str.length(); i++) {
+            digits[i] = str.charAt(i) - '0';
+        }
+        return digits;
+    }
+
+    // Duck number (contains zero but not at start)
+    public static boolean isDuckNumber(int num) {
+        String str = String.valueOf(num);
+        return str.substring(1).contains("0");
+    }
+
+    // Armstrong number
+    public static boolean isArmstrong(int num) {
+        int original = num;
+        int sum = 0;
+        int digits = countDigits(num);
+
+        while (num > 0) {
+            int d = num % 10;
+            sum += Math.pow(d, digits);
+            num /= 10;
+        }
+
+        return sum == original;
+    }
+
+    // Largest & second largest
+    public static void largestTwo(int[] arr) {
+        int max1 = Integer.MIN_VALUE;
+        int max2 = Integer.MIN_VALUE;
+
+        for (int num : arr) {
+            if (num > max1) {
+                max2 = max1;
+                max1 = num;
+            } else if (num > max2 && num != max1) {
+                max2 = num;
+            }
+        }
+
+        System.out.println("Largest: " + max1);
+        System.out.println("Second Largest: " + max2);
+    }
+
+    // Smallest & second smallest
+    public static void smallestTwo(int[] arr) {
+        int min1 = Integer.MAX_VALUE;
+        int min2 = Integer.MAX_VALUE;
+
+        for (int num : arr) {
+            if (num < min1) {
+                min2 = min1;
+                min1 = num;
+            } else if (num < min2 && num != min1) {
+                min2 = num;
+            }
+        }
+
+        System.out.println("Smallest: " + min1);
+        System.out.println("Second Smallest: " + min2);
+    }
+
+    public static void main(String[] args) {
+        int number = 153;
+
+        System.out.println("Number: " + number);
+        System.out.println("Digit Count: " + countDigits(number));
+
+        int[] digits = getDigits(number);
+
+        System.out.print("Digits: ");
+        for (int d : digits) {
+            System.out.print(d + " ");
+        }
+
+        System.out.println("\nDuck Number: " + isDuckNumber(number));
+        System.out.println("Armstrong Number: " + isArmstrong(number));
+
+        largestTwo(digits);
+        smallestTwo(digits);
+    }
+}
+
